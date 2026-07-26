@@ -6,6 +6,7 @@ use std::net::SocketAddr;
 
 #[tokio::main]
 async fn main() {
+    tracing_subscriber::fmt::init();
     // Load ENV
     dotenvy::dotenv().ok();
     let LASTFM_API_KEY = env::var("LASTFM_API_KEY")
@@ -22,6 +23,6 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(addr)
         .await
         .unwrap();
-
+    tracing::info!("Server running on http://{}", addr);
     axum::serve(listener, api::mods::app_router()).await.unwrap();
 }

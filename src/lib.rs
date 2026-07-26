@@ -1,5 +1,6 @@
 pub mod models { // Models for backend
     pub mod lastfm;
+    pub mod lastfm_api;
     pub mod user;
 }
 

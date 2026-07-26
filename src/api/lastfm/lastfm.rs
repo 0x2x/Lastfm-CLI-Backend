@@ -1,4 +1,5 @@
 use reqwest::Client;
+use crate::models::lastfm_api;
 
 pub struct LastFm {
     client: Client,
@@ -13,12 +14,13 @@ impl LastFm {
         }
     }
 
-    pub async fn user_info(&self, username: &str) -> Result<String, reqwest::Error> {
-        let response = self.client
+    pub async fn user_info(&self, username: &str) -> Result<lastfm_api::UserInfo, reqwest::Error> {
+        self.client
             .get(format!("https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user={}&api_key={}&format=json", username, &self.api_key))
             .send()
-            .await?;
-        response.text().await
+            .await?
+            .json::<lastfm_api::UserInfo>()
+            .await
     }
 
     pub async fn nowplaying(&self, username: &str) -> Result<String, reqwest::Error> {
