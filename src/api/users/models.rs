@@ -1,7 +1,10 @@
-pub fn CreateUserDTO() {
+use axum::{routing::post, Json, Router};
+use serde::{Deserialize, Serialize};
 
-}
-
-pub fn UserResponse() {
-
+#[derive(Deserialize)]
+pub struct CreateUserDTO {
+    pub id: u32,
+    pub email: String,
+    pub username: String,
+    pub password: String
 }

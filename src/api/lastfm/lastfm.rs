@@ -23,11 +23,21 @@ impl LastFm {
             .await
     }
 
-    pub async fn nowplaying(&self, username: &str) -> Result<String, reqwest::Error> {
-        let response = self.client
-            .get(format!("https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user={}&api_key={}&format=json", username, &self.api_key))
+    pub async fn recent_tracks(&self, username: &str) -> Result<lastfm_api::recentTracksUser, reqwest::Error> {
+        self.client
+            .get(format!("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user={}&api_key={}&format=json&limit=1&extended=1", username, &self.api_key))
             .send()
-            .await?;
-        response.text().await
+            .await?
+            .json::<lastfm_api::recentTracksUser>()
+            .await
+    }
+
+    pub async fn nowplaying(&self, username: &str) -> Result<lastfm_api::nowplaying, reqwest::Error> {
+        self.client
+            .get(format!("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user={}&api_key={}&format=json&limit=1&extended=1", username, &self.api_key))
+            .send()
+            .await?
+            .json::<lastfm_api::nowplaying>()
+            .await
     }
 }
