@@ -1,13 +1,13 @@
 use serde::{Deserialize, Serialize};
 
-
-struct Lastfm {
-    user_id: u32, // Connects to lastfm-backend/src/models/user.rs
-    username: String,
-    total_scrobbles: u32,
-    top_artist: Artist,
-    top_album: Album,
-    top_track: Track,
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Lastfm {
+    pub user_id: u32, // Connects to lastfm-backend/src/models/user.rs
+    pub username: String,
+    pub total_scrobbles: u32,
+    pub top_artist: Artist,
+    pub top_album: Album,
+    pub top_track: Track,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,8 +1,8 @@
 use tokio;
 use std::env;
 use lastfm_backend::api;
-
 use std::net::SocketAddr;
+// use crate::db::DB;
 
 #[tokio::main]
 async fn main() {
@@ -23,6 +23,14 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(addr)
         .await
         .unwrap();
-    tracing::info!("Server running on http://{}", addr);
+
+    // Connect to database
+    let users_path = "Users/ray/Documents/Projects/lastfm-project/lastfm-backend/src/databases/users.db";
+    let db_path = format!("sqlite:///{}", users_path);
+    // let app = DB::new(db_path).await?;
+    tracing::info!("==> database connected to {}", users_path);
+
+    // Launch web Server
+    tracing::info!("==> Server running on http://{}", addr);
     axum::serve(listener, api::mods::app_router()).await.unwrap();
 }

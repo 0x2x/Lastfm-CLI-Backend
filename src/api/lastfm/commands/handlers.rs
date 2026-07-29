@@ -3,7 +3,6 @@ use crate::api::lastfm;
 use crate::api::lastfm::lastfm::{ LastFm };
 use crate::models::lastfm_api;
 
-// TODO: Fix
 // pub async fn taste(Path((username, username_two)): Path<String>) -> Result<Json<lastfm_api::TasteResponse>, StatusCode> {
 //     let api_key = std::env::var("LASTFM_API_KEY")
 //         .expect("LASTFM_API_KEY must be set");
@@ -53,6 +52,7 @@ fn caclulate_score(shared: &Vec<String>) -> f32 {
     let score = shared.len() as f32 * 5.0;
     score.min(max_score)
 }
+
 pub async fn userinformation(Path(username): Path<String>) -> Result<Json<lastfm_api::UserInfo>, StatusCode> {
     let api_key = std::env::var("LASTFM_API_KEY")
         .expect("LASTFM_API_KEY must be set");

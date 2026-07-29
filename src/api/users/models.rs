@@ -3,8 +3,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
 pub struct CreateUserDTO {
-    pub id: u32,
-    pub email: String,
+    pub id: String,
     pub username: String,
-    pub password: String
+    pub token: String
+}
+
+#[derive(Deserialize)]
+pub struct SigninDTO {
+    pub username: String,
+    pub token: String
 }

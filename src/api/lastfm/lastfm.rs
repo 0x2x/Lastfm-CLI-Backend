@@ -25,7 +25,7 @@ impl LastFm {
 
     pub async fn recent_tracks(&self, username: &str) -> Result<lastfm_api::recentTracksUser, reqwest::Error> {
         self.client
-            .get(format!("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user={}&api_key={}&format=json&limit=1&extended=1", username, &self.api_key))
+            .get(format!("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user={}&api_key={}&format=json&extended=1", username, &self.api_key))
             .send()
             .await?
             .json::<lastfm_api::recentTracksUser>()
