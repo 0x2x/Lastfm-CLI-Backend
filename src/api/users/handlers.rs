@@ -10,6 +10,7 @@ use argon2:: {
     Argon2
 };
 use std::env;
+use crate::api::lastfm::{lastfm};
 // use rand::{
 //     rngs::OsRng,
 //     RngCore,
@@ -43,18 +44,16 @@ pub fn register(Json(payload): Json<CreateUserDTO>) -> Json<CreateUserDTO> {
     Json(response)
 }
 
-pub fn init_user(username: &str) {
+pub async fn init_user(username: &str) {
     // Functions will run this function such as get_user, register, login to help with initalizing the user
     let api_key = std::env::var("LASTFM_API_KEY")
         .expect("LASTFM_API_KEY must be set");
 
-    let lastfm = LastFm::new(api_key);
+    let lastfm = lastfm::LastFm::new(api_key);
 
     let user = lastfm
-        .user_info(&username)
-        .await
-        .map_err(|_| StatusCode::BAD_GATEWAY)?;
-    Ok(Json(user))
+        .user_info(&username);
+
 }
 
 pub fn get_user(Json(payload): Json<User>) -> Json<User> {
